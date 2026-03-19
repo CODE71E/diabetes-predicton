@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Diabetes Predictor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 420px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .low {
+            color: green;
+        }
+
+        .high {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Diabetes Predictor</h1>
+
+        <form action="/predict" method="POST">
+
+            <label>Gender</label>
+            <select id="gender" name="gender" onchange="togglePregnancy()" required>
+                <option value="">Select</option>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <label>Pregnancies</label>
+            <input type="number" id="pregnancies" name="pregnancies" required>
+
+            <label>Glucose</label>
+            <input type="number" name="glucose" required>
+
+            <label>Blood Pressure</label>
+            <input type="number" name="bloodpressure" required>
+
+            <label>Skin Thickness</label>
+            <input type="number" name="skinthickness" required>
+
+            <label>Insulin</label>
+            <input type="number" name="insulin" required>
+
+            <label>BMI</label>
+            <input type="number" step="0.1" name="bmi" required>
+
+            <label>Diabetes Pedigree Function</label>
+            <input type="number" step="0.01" name="dpf" required>
+
+            <label>Age</label>
+            <input type="number" name="age" required>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        {% if prediction_text %}
+
+        <div class="result {% if 'Low' in prediction_text %}low{% else %}high{% endif %}">
+            {{ prediction_text }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script>
+
+        function togglePregnancy() {
+
+            let gender = document.getElementById("gender").value
+            let preg = document.getElementById("pregnancies")
+
+            if (gender == "1") {
+                preg.value = 0
+                preg.readOnly = true
+            }
+            else {
+                preg.readOnly = false
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
