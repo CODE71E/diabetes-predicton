@@ -337,24 +337,22 @@ The methodology deployed in this predictive framework involves:
 \chapterdivider{5}{Result Analysis}
 \chapter{Result Analysis}
 \section{Result and Discussion}
-The predictive modeling revealed significant correlations between Glucose levels, BMI, and the onset of diabetes. The Random Forest classifier demonstrated superior robust predictions across the test set, achieving an impressive diagnostic recall capable of limiting false negatives (which is crucial in preventative healthcare). 
+The predictive engine was successfully integrated into a user-friendly Web Application interface named the "AI Diabetes Predictor". This allows healthcare professionals and users to interactively input physiological metrics such as Glucose, Blood Pressure, BMI, and Age to receive immediate, real-time diagnostic assessments. The Random Forest classifier deployed behind the interface demonstrates superior robust predictions, achieving an impressive diagnostic recall capable of limiting false negatives (which is crucial in preventative healthcare).
+
+Figure \ref{fig:app_interface} displays the interactive web application form where patient biometrics are entered. Figure \ref{fig:prediction_result} demonstrates the system accurately classifying and flagging a highly susceptible patient profile as "High Risk: Diabetes Detected" based on the entered risk factors.
 
 \begin{figure}[htbp]
     \centering
-    \rule{10cm}{6cm} % Placeholder block so LaTeX compiles perfectly without image files
-    \caption{Correlation Heatmap of Patient Biometrics}
+    \includegraphics[width=0.55\textwidth]{img/app_interface.jpeg}
+    \caption{AI Diabetes Predictor Web Application Interface}
+    \label{fig:app_interface}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \rule{10cm}{6cm}
-    \caption{Model Accuracy Comparison (SVM vs. Random Forest)}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \rule{10cm}{6cm}
-    \caption{Confusion Matrix for True Positives and Negatives}
+    \includegraphics[width=0.55\textwidth]{img/prediction_result.jpeg}
+    \caption{Real-Time Prediction Output indicating High Risk}
+    \label{fig:prediction_result}
 \end{figure}
 
 \chapterdivider{6}{Conclusion}
